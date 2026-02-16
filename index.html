@@ -60,7 +60,31 @@
         /* --- Header --- */
         #main-header { background-color: rgba(255, 248, 240, 0.95); position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 10px 0; box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: background-color 0.3s ease, padding 0.3s ease; }
         #main-header.scrolled { background-color: var(--cream); box-shadow: 0 3px 8px rgba(0,0,0,0.1); padding: 8px 0; }
-        #main-header .container { display: flex; justify-content: space-between; align-items: center; }
+
+        #main-header .container{
+        display: flex;
+        align-items: center;
+        justify-content: flex-start; /* stop space-between pushing things away */
+        gap: 12px;
+        }
+
+        /* keep nav on the far right (desktop) */
+        .main-nav{
+        margin-left: auto;
+        }
+
+        /* keep book button visible and not crushed */
+        .header-book{
+        white-space: nowrap;
+        }
+
+        /* MOBILE: logo left, Book Now stays visible, hamburger right */
+        @media (max-width: 768px){
+        .main-nav{ margin-left: 0; }          /* nav becomes dropdown */
+        .header-book{ margin-left: auto; }    /* push Book Now to the right */
+        #mobile-menu-toggle{ margin-left: 8px; }
+        }
+
         .logo a { font-family: var(--heading-font); font-size: 1.6rem; font-weight: bold; color: var(--gold); font-style: italic; }
         .main-nav { display: block; }
         .main-nav ul { list-style: none; display: flex; }
@@ -167,10 +191,19 @@
             html { font-size: 15px; } h1 { font-size: 2.2rem; } h2 { font-size: 1.8rem; } .hero-content h1 { font-size: 2.5rem; }
             #main-header .container { flex-direction: row; } #mobile-menu-toggle { display: block; }
             .main-nav { display: none; position: absolute; top: 100%; left: 0; width: 100%; background-color: rgba(255, 248, 240, 0.98); box-shadow: 0 5px 10px rgba(0,0,0,0.1); padding-top: 10px; padding-bottom: 10px; }
-            .main-nav.mobile-nav-active { display: block; } .main-nav ul { flex-direction: column; width: 100%; } .main-nav li { margin: 0; width: 100%; border-bottom: 1px solid var(--pale-pink); } .main-nav li:last-child { border-bottom: none; } .main-nav a { display: block; padding: 15px 20px; text-align: center; width: 100%; font-size: 1rem; } .main-nav a::after { display: none; } .main-nav a:hover { background-color: var(--pale-pink); } .nav-button { display: none; }
+            .main-nav.mobile-nav-active { display: block; } .main-nav ul { flex-direction: column; width: 100%; } .main-nav li { margin: 0; width: 100%; border-bottom: 1px solid var(--pale-pink); } .main-nav li:last-child { border-bottom: none; } .main-nav a { display: block; padding: 15px 20px; text-align: center; width: 100%; font-size: 1rem; } .main-nav a::after { display: none; } .main-nav a:hover { background-color: var(--pale-pink); } 
+            .nav-button {
+              display: block;
+              margin: 15px auto;
+              text-align: center;
+            }
             .services-container { grid-template-columns: 1fr; } .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; } .testimonial-slider { padding: 0 15px; } .swiper-button-next, .swiper-button-prev { transform: scale(0.8) translateY(-50%); } .swiper-button-next { right: 5px; } .swiper-button-prev { left: 5px; }
             .footer-content { flex-direction: column; text-align: center; } .footer-col { margin-bottom: 20px; min-width: unset; } .social-icons { justify-content: center; }
             .lightbox-close { font-size: 30px; top: 15px; right: 20px; } .lightbox-content { max-width: 90%; max-height: 80vh; }
+
+            #hero {
+  background: url('img/mobile-hero.png') no-repeat center center/cover;
+}
         }
         @media (max-width: 480px) { /* Small Mobile */
             html { font-size: 14px; } h1 { font-size: 2rem; } h2 { font-size: 1.6rem; } .hero-content h1 { font-size: 2rem; } .hero-content p { font-size: 0.9rem; } .cta-button { padding: 10px 20px; font-size: 0.85rem; } .hero-button { padding: 12px 25px; font-size: 0.9rem; } .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 5px; } .swiper-slide { padding: 20px 25px; } .testimonial-quote { font-size: 0.9rem; } .swiper-button-next, .swiper-button-prev { display: none; } .testimonial-slider { padding: 0 5px; } .swiper-pagination { margin-top: 10px; bottom: -5px !important;}
@@ -179,12 +212,30 @@
             .social-icons i { font-size: 1.8rem; } /* Slightly larger icons on mobile might look good */
         }
 
-        .footer-logo img {
-    height: 250px;   /* slightly bigger than header logo */
+       .footer-logo img {
+    height: 120px;
     width: auto;
     margin-bottom: 15px;
+}
 
-    
+/* Header spacing fix */
+#main-header .container {
+    gap: 10px;
+}
+
+.header-book {
+    display: inline-block;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    margin-left: auto;
+}
+
+#mobile-menu-toggle {
+    margin-left: 0;
+}
+
+.hero-button{
+  display: inline-block;
 }
 
     </style>
@@ -192,36 +243,43 @@
 <body>
 
     <header id="main-header">
-        <div class="container">
-            <div class="logo"><a href="#">Glacia Nails & Beauty</a></div>
-            <button id="mobile-menu-toggle" aria-label="Toggle Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-            <nav class="main-nav" id="main-navigation">
-                <ul>
-                    <li><a href="#hero">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#gallery">Gallery</a></li>
-                    <li><a href="#testimonials">Testimonials</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-             <a href="https://wa.me/27719714438?text=Hi%20Glacia%2C%20I%20would%20like%20to%20book%20an%20appointment." 
-                class="cta-button nav-button" 
-                target="_blank">
-                Book Now
-             </a>
-        </div>
-    </header>
+  <div class="container">
+    <div class="logo"><a href="#">Glacia Nails & Beauty</a></div>
+
+    <a href="https://wa.me/27719714438?text=Hi%20Glacia%2C%20I%20would%20like%20to%20book%20an%20appointment."
+       class="cta-button nav-button header-book"
+       target="_blank"
+       rel="noopener noreferrer">
+      Book Now
+    </a>
+
+    <button id="mobile-menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="main-navigation">
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
     <section id="hero">
         <div class="hero-content">
             <h1>Luxury Nails. Timeless Beauty.</h1>
             <p>Experience premium nail artistry and flawless beauty services designed to elevate your confidence in a soft, elegant, and welcoming space.</p>
-            <a href="https://wa.me/27719714438?text=Hi%20Glacia%2C%20I%20would%20like%20to%20book%20an%20appointment." 
-               class="cta-button nav-button" 
-               target="_blank">
-               Book Your Appointment
-           </a>
+            <a href="https://wa.me/27719714438?text=Hi%20Glacia%2C%20I%20would%20like%20to%20book%20an%20appointment."
+   class="cta-button hero-button"
+   target="_blank"
+   rel="noopener noreferrer">
+  Book Your Appointment
+</a>
         </div>
     </section>
 
